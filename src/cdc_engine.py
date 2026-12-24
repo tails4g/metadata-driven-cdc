@@ -12,7 +12,6 @@ def main():
         cfg = yaml.safe_load(f)
 
     spark = SparkSession.builder.appName(f"CDC_{cfg['table_name']}").getOrCreate()
-    spark.conf.set("spark.sql.sources.partitionOverwriteMode", "dynamic")
 
     key = cfg["business_key"]
     hash_cols = cfg["hash_columns"]
@@ -70,7 +69,9 @@ def main():
     final_df = cdc_df.withColumn("edi_business_day", F.lit(business_day)).drop(*cfg["drop_columns"])
 
     # Write partitioned output
-    final_df.write.mode("overwrite").partitionBy("edi_business_day").saveAsTable(target_tbl)
+    final_df.write.format("delta").mode("overwrite") \
+    .option("replaceWhere", f"edi_business_day = '{business_day}'") \
+    .partitionBy("edi_business_day").saveAsTable(target_tbl)
 
     # Append Audit Log
     audit_df = spark.createDataFrame([(cfg["table_name"], business_day, final_df.count())], ["table_name", "edi_business_day", "row_count"]) \
