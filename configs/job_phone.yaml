@@ -1,0 +1,29 @@
+table_name: "C_AT_IDV_PHONE"
+source_view: "bronze_mdm.c_at_idv_phone_hash_lk_bdm_v"
+target_table: "silver_extract.c_at_idv_phone"
+audit_table: "silver_extract.audit_log"
+business_key: "rowid_object"
+
+# Columns selected from source & target
+select_columns:
+  - rowid_object
+  - hub_state_ind
+  - phone_num
+  - phone_tp_desc
+  - valid_phone
+  - last_update_date
+  - hash
+
+# New columns in D1 rollout (populated as NULL on previous extract, excluded from hash)
+new_columns_d1: []
+
+# Explicit fixed list of columns used for ON_THE_FLY_HASH
+hash_columns:
+  - phone_num
+  - phone_tp_desc
+  - valid_phone
+  - last_update_date
+
+# Helper columns dropped before final write
+drop_columns:
+  - on_the_fly_hash
