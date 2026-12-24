@@ -1,23 +1,24 @@
 bundle:
   name: metadata-driven-cdc
 
-workspace:
-  host: ${DATABRICKS_HOST}
-
 resources:
   jobs:
     mdm_cdc_job:
       name: "MDM_CDC_Engine_Job"
+      environments:
+        - environment_key: default_serverless
+          spec:
+            client: "1"
+            dependencies:
+              - pyyaml
       tasks:
         - task_key: run_cdc_task
+          environment_key: default_serverless
           spark_python_task:
             python_file: ./src/cdc_engine.py
             parameters:
               - "${workspace.file_path}/configs/job_phone.yaml"
               - "{{job.parameters.business_day}}"
-          libraries:
-            - pypi:
-                package: pyyaml
       parameters:
         - name: business_day
           default: "2026-12-24"
