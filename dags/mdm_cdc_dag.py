@@ -15,7 +15,7 @@ with DAG(
     run_phone_cdc = DatabricksRunNowOperator(
         task_id="extract_phone_cdc",
         databricks_conn_id="databricks_default",
-        job_name="[dev thrivu21] MDM_CDC_Engine_Job",
+        job_name="[dev drive4sd] MDM_CDC_Engine_Job",
         # Uses your custom business_day if entered in UI, otherwise automatically uses Airflow's run date ({{ ds }})
         job_parameters={"business_day": "{{ params.business_day if params.business_day else ds }}"},
     )
