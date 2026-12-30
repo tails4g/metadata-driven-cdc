@@ -13,6 +13,6 @@ with DAG(
     run_phone_cdc = DatabricksRunNowOperator(
         task_id="extract_phone_cdc",
         databricks_conn_id="databricks_default",
-        job_name="MDM_CDC_Engine_Job",
+        job_name="[dev drive4sd] MDM_CDC_Engine_Job",
         job_parameters={"business_day": "{{ ds }}"},
     )
